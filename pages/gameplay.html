@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;700&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1920px; height: 1080px;
+    overflow: hidden;
+    background: transparent;
+  }
+  .overlay {
+    width: 1920px; height: 1080px;
+    position: relative;
+    background: transparent;
+  }
+
+  /* CORNICE CAM — centro sinistra */
+  .cam-wrap {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 381px;
+    height: 227px;
+  }
+
+  /* Angoli decorativi */
+  .corner {
+    position: absolute;
+    width: 28px; height: 28px;
+    z-index: 10;
+  }
+  .corner-tl { top: -3px; left: -3px; border-top: 3px solid #CC1010; border-left: 3px solid #CC1010; }
+  .corner-tr { top: -3px; right: -3px; border-top: 3px solid #CC1010; border-right: 3px solid #CC1010; }
+  .corner-bl { bottom: -3px; left: -3px; border-bottom: 3px solid #CC1010; border-left: 3px solid #CC1010; }
+  .corner-br { bottom: -3px; right: -3px; border-bottom: 3px solid #CC1010; border-right: 3px solid #CC1010; }
+
+  /* Bordo principale */
+  .cam-border {
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgba(204,16,16,0.5);
+    z-index: 5;
+  }
+
+  /* Linea accent top */
+  .accent-top {
+    position: absolute;
+    top: -3px; left: 28px; right: 28px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, #CC1010 30%, #CC1010 70%, transparent);
+    z-index: 10;
+  }
+  /* Linea accent bottom */
+  .accent-bot {
+    position: absolute;
+    bottom: -3px; left: 28px; right: 28px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, #CC1010 30%, #CC1010 70%, transparent);
+    z-index: 10;
+  }
+
+  /* Glow interno ai bordi */
+  .cam-glow {
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 30px rgba(204,16,16,0.12);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  /* Zona nome — sotto la cam */
+  .name-bar {
+    position: absolute;
+    bottom: -52px;
+    left: 0; right: 0;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+  }
+
+  .name-tag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #CC1010;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%,100%{ opacity:1; }
+    50%{ opacity:0.2; }
+  }
+
+  .name-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 34px;
+    color: #fff;
+    letter-spacing: 0.08em;
+  }
+  .name-text span { color: #CC1010; }
+
+  .live-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: #CC1010;
+    text-transform: uppercase;
+    border: 1px solid rgba(204,16,16,0.4);
+    padding: 3px 10px;
+  }
+
+  /* Decorazioni laterali sinistra */
+  .side-left {
+    position: absolute;
+    left: -14px; top: 30px; bottom: 30px;
+    width: 3px;
+    background: linear-gradient(to bottom, transparent, #CC1010 30%, #CC1010 70%, transparent);
+    z-index: 10;
+  }
+
+  /* Tacche decorative sui lati */
+  .tick {
+    position: absolute;
+    background: #CC1010;
+    z-index: 10;
+  }
+  .tick-t1 { top: -3px; left: 25%; width: 1px; height: 8px; }
+  .tick-t2 { top: -3px; left: 75%; width: 1px; height: 8px; }
+  .tick-b1 { bottom: -3px; left: 25%; width: 1px; height: 8px; }
+  .tick-b2 { bottom: -3px; left: 75%; width: 1px; height: 8px; }
+  .tick-l1 { left: -3px; top: 33%; width: 8px; height: 1px; }
+  .tick-l2 { left: -3px; top: 66%; width: 8px; height: 1px; }
+  .tick-r1 { right: -3px; top: 33%; width: 8px; height: 1px; }
+  .tick-r2 { right: -3px; top: 66%; width: 8px; height: 1px; }
+
+  /* Coordinata decorativa */
+  .coord {
+    position: absolute;
+    top: 6px; right: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: rgba(204,16,16,0.5);
+    z-index: 10;
+    text-transform: uppercase;
+  }
+
+</style>
+</head>
+<body>
+<div class="overlay">
+  <div class="cam-wrap">
+
+    <!-- Bordo e glow -->
+    <div class="cam-border"></div>
+    <div class="cam-glow"></div>
+
+    <!-- Angoli -->
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <!-- Accent lines -->
+    <div class="accent-top"></div>
+    <div class="accent-bot"></div>
+
+    <!-- Tacche decorative -->
+    <div class="tick tick-t1"></div>
+    <div class="tick tick-t2"></div>
+    <div class="tick tick-b1"></div>
+    <div class="tick tick-b2"></div>
+    <div class="tick tick-l1"></div>
+    <div class="tick tick-l2"></div>
+    <div class="tick tick-r1"></div>
+    <div class="tick tick-r2"></div>
+
+    <!-- Linea sinistra -->
+    <div class="side-left"></div>
+
+    <!-- Coordinata -->
+    <div class="coord">BR3NDY4R — CAM</div>
+
+    <!-- Nome bar -->
+    <div class="name-bar">
+      <div class="name-tag">
+        <div class="dot"></div>
+        <div class="name-text">Br3n<span>D</span>y4R</div>
+      </div>
+      <div class="live-badge">&#9632; Live</div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

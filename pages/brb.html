@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;700&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #050505; }
+  .sc {
+    width: 1920px; height: 1080px;
+    background: #050505;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+  canvas { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; }
+  .scan-line {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(to bottom, transparent, transparent 3px, rgba(0,0,0,0.04) 3px, rgba(0,0,0,0.04) 4px);
+    z-index: 8; pointer-events: none;
+  }
+  .edge-top { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(to right, transparent, #CC1010, transparent); z-index: 20; }
+  .edge-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(to right, transparent, #CC1010, transparent); z-index: 20; }
+  .content {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column;
+    align-items: center; text-align: center; gap: 0;
+  }
+  .pause-icon { display: flex; gap: 22px; margin-bottom: 40px; align-items: flex-end; }
+  .bar { width: 30px; background: #CC1010; border-radius: 3px; height: 110px; }
+  .tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 400;
+    letter-spacing: 0.5em; color: #CC1010;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 140px; line-height: 0.9;
+    color: #fff; letter-spacing: 0.05em; margin-bottom: 20px;
+  }
+  .divline { width: 160px; height: 3px; background: #CC1010; margin: 24px auto; }
+  .status {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 58px; color: #888; letter-spacing: 0.2em;
+  }
+  .sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 300; font-size: 20px;
+    letter-spacing: 0.35em; color: #444;
+    text-transform: uppercase; margin-top: 20px;
+  }
+  .corner-bl {
+    position: absolute; bottom: 32px; left: 50px; z-index: 20;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; letter-spacing: 0.2em; color: #333;
+    text-transform: uppercase;
+  }
+  .corner-br {
+    position: absolute; bottom: 32px; right: 50px; z-index: 20;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; letter-spacing: 0.2em; color: #333;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="sc" id="sc">
+  <canvas id="cv" width="1920" height="1080"></canvas>
+  <div class="scan-line"></div>
+  <div class="edge-top"></div>
+  <div class="edge-bot"></div>
+  <div class="content">
+    <div class="pause-icon">
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+    <div class="tag">&#9632; Stream in pausa</div>
+    <div class="name">Br3nDy4R</div>
+    <div class="divline"></div>
+    <div class="status">Torno subito</div>
+    <div class="sub">Non andare da nessuna parte &nbsp;—&nbsp; BRB</div>
+  </div>
+  <div class="corner-bl">twitch.tv/Br3nDy4R</div>
+  <div class="corner-br">&#9632; &nbsp;Live</div>
+</div>
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const W = 1920, H = 1080;
+let particles = [];
+
+function rnd(a,b){ return a + Math.random()*(b-a); }
+
+function initP(){
+  particles = [];
+  for(let i=0;i<250;i++){
+    particles.push({
+      x: rnd(0,W), y: rnd(0,H),
+      r: rnd(0.3,2),
+      vx: rnd(-0.2,0.2), vy: rnd(-0.3,-0.02),
+      alpha: rnd(0.05,0.5),
+      color: Math.random()<0.25 ? '204,16,16' : '200,200,200'
+    });
+  }
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  const g = ctx.createRadialGradient(W*0.5,H*0.5,0,W*0.5,H*0.5,W*0.55);
+  g.addColorStop(0,'rgba(60,4,4,0.4)');
+  g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  for(let p of particles){
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = `rgba(${p.color},1)`;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    p.x += p.vx; p.y += p.vy;
+    if(p.y < -5){ p.y = H+5; p.x = rnd(0,W); }
+  }
+  ctx.globalAlpha = 1;
+  for(let i=0;i<5;i++){
+    const y = rnd(0,H);
+    ctx.strokeStyle = `rgba(204,16,16,${rnd(0.01,0.04)})`;
+    ctx.lineWidth = rnd(1,2);
+    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
+  }
+}
+
+initP();
+function loop(){ draw(); requestAnimationFrame(loop); }
+loop();
+</script>
+</body>
+</html>
