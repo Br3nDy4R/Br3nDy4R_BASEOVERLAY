@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1">
+  <title>Br3nDy4R — Just Chatting</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap');
+
+    * { box-sizing: border-box; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      margin: 0;
+      overflow: hidden;
+      background: transparent;
+    }
+    body { font-family: 'Barlow Condensed', sans-serif; }
+    .overlay {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Cornice leggera sul perimetro: la webcam resta visibile a tutto schermo. */
+    .frame {
+      position: absolute;
+      inset: 18px;
+      border: 2px solid rgba(204, 16, 16, .52);
+      box-shadow: inset 0 0 42px rgba(0, 0, 0, .28);
+    }
+    .frame::before, .frame::after {
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #cc1010 22%, #cc1010 78%, transparent);
+      content: '';
+    }
+    .frame::before { top: -2px; }
+    .frame::after { bottom: -2px; }
+    .corner {
+      position: absolute;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border-color: #cc1010;
+      border-style: solid;
+    }
+    .tl { top: 10px; left: 10px; border-width: 3px 0 0 3px; }
+    .tr { top: 10px; right: 10px; border-width: 3px 3px 0 0; }
+    .bl { bottom: 10px; left: 10px; border-width: 0 0 3px 3px; }
+    .br { right: 10px; bottom: 10px; border-width: 0 3px 3px 0; }
+
+    /* Pannello chat ancorato a destra, sopra la webcam full screen. */
+    .chat {
+      position: absolute;
+      top: auto;
+      right: 54px;
+      bottom: 54px;
+      height: 420px;
+      display: flex;
+      width: 410px;
+      flex-direction: column;
+      padding: 24px 22px;
+      border: 1px solid rgba(204, 16, 16, .52);
+      background: linear-gradient(155deg, rgba(20, 8, 8, .91), rgba(5, 5, 5, .82));
+      box-shadow: 0 0 32px rgba(0, 0, 0, .3), inset 0 0 26px rgba(204, 16, 16, .07);
+    }
+    .chat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      padding: 0 0 17px;
+      border-bottom: 1px solid rgba(204, 16, 16, .36);
+    }
+    .chat-title {
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30px;
+      letter-spacing: .12em;
+    }
+    .chat-title span { color: #cc1010; }
+    .chat-live {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #cc1010;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .chat-live::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #cc1010;
+      box-shadow: 0 0 10px rgba(204, 16, 16, .8);
+      content: '';
+    }
+    .chat-body { flex: 1; }
+    .chat-foot {
+      padding-top: 13px;
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      color: rgba(255, 255, 255, .48);
+      font-size: 12px;
+      letter-spacing: .2em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .chat-foot span { color: #cc1010; }
+  </style>
+</head>
+<body>
+  <main class="overlay" aria-label="Overlay Just Chatting">
+    <div class="frame" aria-hidden="true"></div>
+    <i class="corner tl" aria-hidden="true"></i>
+    <i class="corner tr" aria-hidden="true"></i>
+    <i class="corner bl" aria-hidden="true"></i>
+    <i class="corner br" aria-hidden="true"></i>
+
+    <aside class="chat" aria-label="Spazio per la chat">
+      <header class="chat-head">
+        <div class="chat-title">Live <span>Chat</span></div>
+        <div class="chat-live">Live</div>
+      </header>
+      <div class="chat-body"></div>
+      <footer class="chat-foot">Scrivi in chat · <span>Br3nDy4R</span></footer>
+    </aside>
+  </main>
+</body>
+</html>
